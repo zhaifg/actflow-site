@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="了解 Actflow 的个人 Agent 工作台、文件成果、例行任务和企业 SOP。浏览运营周报、入职知识包与品牌活动物料的成果示意，体验运营和研发流程。">
+  <meta name="theme-color" content="#f8fafb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 25 14 7a2 2 0 0 1 4 0l10 18M10 15l8 10a2 2 0 0 0 3 0l4-6' fill='none' stroke='%23176345' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+  <title>Actflow · AI Agent 工作空间与企业 SOP</title>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="mark" viewBox="0 0 32 32"><path d="M4 25 14 7a2 2 0 0 1 4 0l10 18M10 15l8 10a2 2 0 0 0 3 0l4-6" stroke-width="3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2c1.2 6.1 3.9 8.8 10 10-6.1 1.2-8.8 3.9-10 10C10.8 15.9 8.1 13.2 2 12 8.1 10.8 10.8 8.1 12 2Z"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-4 4 4 3-3 6 5"/><circle cx="15.5" cy="8.5" r="1"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s7-3.5 7-9.5V5l-7-3-7 3v7.5C5 18.5 12 22 12 22zm-3-10 2 2 4-4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+  </svg>
+  <a class="skip button" href="#main">跳到正文</a>
+  <header class="masthead">
+    <div class="mast-inner wrap">
+      <a class="brand" href="#top" aria-label="Actflow 首页"><svg class="icon" aria-hidden="true"><use href="#mark"/></svg>Actflow</a>
+      <nav class="nav" aria-label="主导航"><a href="#features">产品功能</a><a href="#enterprise">企业协作</a><a href="#cases">案例</a><a href="#demo">流程体验</a></nav>
+      <a class="button button-small desktop-cta" href="#demo">体验流程 <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span>从一个任务，</span><span>到一套工作流。</span></h1>
+          <p>配置自己的 AI Agent，交给它一项具体任务。把团队反复执行的工作编排成 SOP，从任务分派、人工审批到结果交付。</p>
+          <div class="hero-actions"><a class="button" href="#features">探索产品</a><a class="text-link" href="#demo">体验流程 <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </div>
+        <img class="hero-art" src="actflow-loop.webp" width="1536" height="1024" fetchpriority="high" alt="">
+      </div>
+      <div class="hero-edge" aria-hidden="true"></div>
+    </section>
+
+    <section class="section wrap" id="features" aria-labelledby="features-title">
+      <div class="intro"><h2 id="features-title"><span class="phrase">让 Agent 帮你</span><span class="phrase">完成具体的工作。</span></h2><p>从撰写方案、分析资料到生成网页和演示文稿，每项工作都有自己的对话、执行记录和成果。</p></div>
+      <div id="product-tabs" class="tablist" aria-label="个人工作区功能" hidden></div>
+      <div class="feature-panels">
+        <article class="feature-panel" id="feature-workbench" data-title="工作台" data-icon="grid">
+          <figure class="slide"><div class="shot-stage"><button class="shot-frame" type="button" data-preview aria-label="放大查看工作台和生成结果功能示意"><img src="workbench.svg" width="900" height="562" alt="任务工作台功能示意图，包含明确需求、查看执行进度、核对交付成果" decoding="async"><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></button></div><figcaption>工作台与生成结果 <span>功能示意</span></figcaption></figure>
+          <div class="feature-info"><h3>从需求、执行到交付，<br>都在同一任务里。</h3><p>在工作台选择 Agent，上传任务资料，边看执行进度边补充要求。任务完成后可以回看对话和本次生成的结果。</p><ul class="facts"><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span><strong>任务输入</strong> 支持文件和图片附件，按本次需要选择已获准的工具、技能或 MCP。</span></li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span><strong>过程可见</strong> 查看任务计划、执行记录、授权请求与失败原因。</span></li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span><strong>任务中心</strong> 从历史、状态和结果回到原任务，继续追问。</span></li></ul></div>
+        </article>
+        <article class="feature-panel" id="feature-agent" data-title="Agent 配置" data-icon="spark">
+          <figure class="slide"><div class="shot-stage"><button class="shot-frame" type="button" data-preview aria-label="放大查看 Agent 管理功能示意"><img src="agent.svg" width="900" height="562" alt="Agent 配置功能示意图，包含选择模型、设置工具与技能、确认权限范围" loading="lazy" decoding="async"><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></button></div><figcaption>Agent 管理 <span>功能示意</span></figcaption></figure>
+          <div class="feature-info"><h3>把常用方法配成自己的 Agent。</h3><p>为资料整理、内容写作或代码任务建立不同的助手。按任务需要，为每个 Agent 绑定模型、提示词和可用能力。</p><ul class="facts"><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span><strong>模型连接</strong> 配置自己的模型服务地址与凭据，按模型声明文本、视觉或图片生成能力。</span></li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span><strong>技能与 MCP</strong> 使用已发布的技能和获准的 MCP 服务，也可为本次任务临时选择。</span></li><li><svg class="icon" aria-hidden="true"><use href="#shield"/></svg><span><strong>任务授权</strong> 在 Agent 已获准的范围内选择授权方式，需要新增能力时由用户决定。</span></li></ul></div>
+        </article>
+        <article class="feature-panel" id="feature-files" data-title="文件与成果" data-icon="file">
+          <figure class="slide"><div class="shot-stage"><button class="shot-frame" type="button" data-preview aria-label="放大查看成果预览功能示意"><img src="results.svg" width="900" height="562" alt="文件与成果功能示意图，包含查看文件列表、预览报告、下载核对" loading="lazy" decoding="async"><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></button></div><figcaption>文件列表与 HTML 预览 <span>功能示意</span></figcaption></figure>
+          <div class="feature-info"><h3>把回答变成能检查的成果。</h3><p>上传文件作为任务输入，也可从当前对话查看 Agent 交付的文件。先预览核对，再下载或在后续任务中使用。</p><ul class="facts"><li><svg class="icon" aria-hidden="true"><use href="#file"/></svg><span><strong>文件预览</strong> 在界面内打开受支持的 HTML、图片、PDF 和演示文稿。</span></li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span><strong>查看来源</strong> 从对话的结果抽屉按文件类型或执行记录查找成果。</span></li><li><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><span><strong>工程副本</strong> 将选定工程作为独立工作副本使用，再核对生成的交付结果。</span></li></ul></div>
+        </article>
+        <article class="feature-panel" id="feature-schedule" data-title="例行任务" data-icon="clock">
+          <figure class="slide"><div class="shot-stage"><button class="shot-frame" type="button" data-preview aria-label="放大查看例行任务功能示意"><img src="schedules.svg" width="900" height="562" alt="例行任务功能示意图，包含选择运行周期、设置任务内容、查看运行记录" loading="lazy" decoding="async"><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></button></div><figcaption>例行任务 <span>功能示意</span></figcaption></figure>
+          <div class="feature-info"><h3>把重复的任务交给日程。</h3><p>为周期性汇总、例行检查或固定时间的资料整理指定 Agent、任务内容与触发时间。</p><ul class="facts"><li><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><span><strong>定时设置</strong> 绑定任务内容、Agent 与运行周期。</span></li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span><strong>运行管理</strong> 管理暂停与恢复，查看例行任务的状态和历史。</span></li></ul></div>
+        </article>
+        <article class="feature-panel" id="feature-image" data-title="图片生成" data-icon="image">
+          <figure class="slide"><div class="shot-stage"><button class="shot-frame" type="button" data-preview aria-label="放大查看图片生成功能示意"><img src="images.svg" width="900" height="562" alt="图片生成功能示意图，包含输入提示词、添加参考图、预览与调整" loading="lazy" decoding="async"><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></button></div><figcaption>图片生成 <span>功能示意</span></figcaption></figure>
+          <div class="feature-info"><h3>从提示词到可继续编辑的图片。</h3><p>选择已配置图片生成能力的模型，描述画面生成图片。需要调整时，可以附上参考图或用区域标注指出修改位置。</p><ul class="facts"><li><svg class="icon" aria-hidden="true"><use href="#image"/></svg><span><strong>生成与修改</strong> 支持提示词、参考图和基于已有结果的局部修改。</span></li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span><strong>查看结果</strong> 预览生成图片，按需要下载或继续修改。</span></li></ul></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section enterprise" id="enterprise" aria-labelledby="enterprise-title">
+      <div class="wrap">
+        <div class="enterprise-top">
+          <div class="enterprise-main"><h2 id="enterprise-title"><span class="phrase">让团队按</span><span class="phrase">同一套流程协作。</span></h2><p>在独立的企业工作区集中管理成员、模型、Agent 和资料。用可发布的 SOP 定义怎样执行、由谁审批，以及结果交给谁。</p>
+            <ul class="facts"><li><svg class="icon" aria-hidden="true"><use href="#grid"/></svg><span><strong>企业工作区</strong> 按角色和协作范围分配权限、查看会话与共享资料。</span></li><li><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><span><strong>应用与扩展</strong> 在应用中心安装前查看依赖、模型与权限申请，安装后为指定范围单独授权。</span></li><li><svg class="icon" aria-hidden="true"><use href="#shield"/></svg><span><strong>SOP 与审批</strong> 编排依赖与并行步骤，设置命令校验、人工审批、退回返工和产物门禁。</span></li></ul>
+          </div>
+          <figure class="slide"><div class="shot-stage"><button class="shot-frame" type="button" data-preview aria-label="放大查看企业工作区功能示意"><img src="enterprise.svg" width="900" height="562" alt="企业工作区功能示意图，包含管理成员与范围、设置审批流程、查看交接与交付" loading="lazy" decoding="async"><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></button></div><figcaption>企业工作区概览 <span>功能示意</span></figcaption></figure>
+        </div>
+        <div class="enterprise-detail">
+          <article><h3>审批与执行记录</h3><p>查看待审事项、通过或退回。高风险流程可配置多人会签，并回看运行和决策记录。</p></article>
+          <article><h3>流程发布与交接</h3><p>管理 SOP 的发布、升级和回滚。运行按启动时的流程版本推进，交接时记录任务背景和接手事项。</p></article>
+          <article><h3>协作范围与渠道</h3><p>为群聊或单聊配置企业 Agent、身份与权限范围。渠道投递依赖企业配置与相应服务。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cases wrap" id="cases" aria-labelledby="cases-title">
+      <div class="intro">
+        <h2 id="cases-title"><span class="phrase">从日常工作</span><span class="phrase">到可交付的成果。</span></h2>
+        <p>看看运营、团队知识和品牌创意场景可以交付什么。下方为成果示意图，图表采用示例数据。</p>
+      </div>
+      <div class="case-grid">
+        <article class="case-card">
+          <figure>
+            <button class="shot-frame case-shot" type="button" data-preview aria-label="放大查看运营周报效果图">
+              <img src="case-operations.webp" width="1536" height="1024" alt="运营周报示意图，展示关键指标、趋势图和行动清单" loading="lazy" decoding="async">
+              <span class="zoom"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </button>
+            <figcaption>运营周报 <span>成果示意</span></figcaption>
+          </figure>
+          <div class="case-copy">
+            <h3>把经营数据整理成周报</h3>
+            <p>上传渠道数据和上周报表，让 Agent 对照指标、标记异常，再由负责人核对结论与下周行动。</p>
+            <p class="case-output"><strong>交付</strong> 趋势图表、异常摘要和行动清单。</p>
+            <a class="text-link case-link" href="#demo" data-operations-demo>体验运营周报流程 <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="case-card">
+          <figure>
+            <button class="shot-frame case-shot" type="button" data-preview aria-label="放大查看入职知识包效果图">
+              <img src="case-knowledge.webp" width="1536" height="1024" alt="入职知识包示意图，包含入职指南、常见问答和首周清单" loading="lazy" decoding="async">
+              <span class="zoom"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </button>
+            <figcaption>入职知识包 <span>成果示意</span></figcaption>
+          </figure>
+          <div class="case-copy">
+            <h3>把分散资料整理成入职指南</h3>
+            <p>上传制度、培训资料和问答记录，让 Agent 按新人第一周的工作顺序整理，标出需要团队确认的条目。</p>
+            <p class="case-output"><strong>交付</strong> 入职指南、FAQ 和首周清单。</p>
+          </div>
+        </article>
+        <article class="case-card">
+          <figure>
+            <button class="shot-frame case-shot" type="button" data-preview aria-label="放大查看品牌活动物料效果图">
+              <img src="case-creative.webp" width="1536" height="1024" alt="品牌活动物料示意图，展示同一植物主题的竖版海报和横版封面" loading="lazy" decoding="async">
+              <span class="zoom"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </button>
+            <figcaption>品牌活动物料 <span>成果示意</span></figcaption>
+          </figure>
+          <div class="case-copy">
+            <h3>为同一活动准备两种版式</h3>
+            <p>用活动简报和参考图生成主视觉初稿，再按渠道尺寸分别制作竖版海报和横版封面，标注需修改的位置。</p>
+            <p class="case-output"><strong>交付</strong> 活动海报、横版封面和修改版本。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section demo" id="demo" aria-labelledby="demo-title">
+      <div class="wrap demo-layout">
+        <div class="demo-aside"><h2 id="demo-title"><span class="phrase">亲手跑一遍</span> <span class="phrase">SOP。</span></h2><p>从核对一份运营周报到审查代码，看看并行步骤如何汇总，负责人怎样确认交付。</p><p class="demo-note">运营和研发场景均为浏览器模拟。</p>
+          <fieldset class="scenario-list"><legend>选择场景</legend><label class="choice"><input type="radio" name="scenario" value="operations" checked>运营周报</label><label class="choice"><input type="radio" name="scenario" value="review">PR 审查</label><label class="choice"><input type="radio" name="scenario" value="delivery">功能交付</label><label class="choice"><input type="radio" name="scenario" value="hotfix">热修复</label></fieldset>
+        </div>
+        <div class="sim" id="simulator">
+          <div class="sim-bar"><h3><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><span id="scenario-name">运营周报</span></h3><span class="sim-state" id="sim-state">等待运行</span></div>
+          <div class="sim-body"><ol class="timeline" id="timeline" aria-label="流程步骤"></ol><div class="sim-detail"><h4>执行记录</h4><ul class="sim-logs" id="sim-logs"></ul><p class="sim-result" id="sim-result" hidden></p></div></div>
+          <div class="sim-actions">
+            <button id="run-demo" class="button" type="button">运行流程 <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button id="approve" class="button" type="button" hidden>通过审核</button>
+            <button id="return" class="button button-outline" type="button" hidden>退回返工</button>
+            <button id="reject" class="button button-outline" type="button" hidden>拒绝</button>
+            <button id="retry" class="button" type="button" hidden>重试校验</button>
+            <button id="reset" class="button button-outline" type="button" hidden>重置</button>
+            <label class="sim-options" id="failure-option" hidden><input type="checkbox" id="simulate-failure">模拟校验失败</label>
+          </div>
+          <p class="sim-status" id="demo-status" role="status">等待开始。</p>
+          <noscript><p class="sim-status">启用 JavaScript 后可运行流程模拟。</p></noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#mark"/></svg>Actflow</a><p>个人 AI Agent 工作空间与企业 SOP</p><a class="text-link" href="#top">返回顶部 ↑</a></div></footer>
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title"><div class="lightbox-head"><strong id="lightbox-title">功能示意</strong><form method="dialog"><button class="button button-small button-outline" value="close">关闭</button></form></div><img alt=""></dialog>
+</body>
+</html>
